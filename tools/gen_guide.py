@@ -1009,10 +1009,17 @@ def build_places_page(site: Site, tabs: list, key: str):
     path = f"guide/{key}/"
     if key == "hospital":
         items = site.clinic + site.pharm
-        night_kr = "야간병원·휴일 문 여는" if any(p.get("night") for p in site.clinic) else "일·공휴일 문 여는"
-        title = f"{site.label} {night_kr} 병원·약국 ({fmt(len(items))}곳) | {site.label} 생활정보"
+        has_night = any(p.get("night") for p in site.clinic)
+        n_hol = sum(1 for p in site.clinic if p.get("holiday")) + sum(1 for p in site.pharm if p.get("holiday"))
+        night_kr = "야간병원·휴일 문 여는" if has_night else ""
+        title = (f"{site.label} 야간병원·휴일 문 여는 병원·약국 ({fmt(len(items))}곳) | {site.label} 생활정보"
+                 if has_night else
+                 f"{site.label} 병의원·약국 전체 목록 ({fmt(len(items))}곳) | {site.label} 생활정보")
         desc = (
-            f"{site.label} {night_kr} 병원과 약국 총 {fmt(len(items))}곳(병원·의원 {fmt(len(site.clinic))}곳, 약국 {fmt(len(site.pharm))}곳)의 이름·주소·전화·진료시간을 정리했습니다. "
+            (f"{site.label} 야간·휴일 문 여는 병원과 약국 총 {fmt(len(items))}곳(병원·의원 {fmt(len(site.clinic))}곳, 약국 {fmt(len(site.pharm))}곳)의 이름·주소·전화·진료시간을 정리했습니다. "
+             if has_night else
+             f"{site.label} 병의원·약국 총 {fmt(len(items))}곳(병원·의원 {fmt(len(site.clinic))}곳, 약국 {fmt(len(site.pharm))}곳)의 이름·주소·전화·진료시간을 정리했습니다. 이 가운데 일·공휴일에도 문 여는 곳은 {fmt(n_hol)}곳입니다. ")
+            + 
             f"내과·소아청소년과·정형외과·이비인후과 등 진료과별로 찾을 수 있습니다."
         )
         h1 = f"{site.label} 병의원·약국 전체 목록 ({fmt(len(items))}곳)"
