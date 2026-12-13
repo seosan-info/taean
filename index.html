@@ -2380,7 +2380,7 @@ function kidCard(k){
       <span class="ico">${svg('kids')}</span>
       <div class="card-id"><h3>${k.n}</h3><span class="chip">${k.region}</span></div>
     </div>
-    <div class="badges">${band}<span class="badge">${k.age}</span><span class="badge">약 ${k.km}km</span>${inbadge}</div>
+    <div class="badges">${band}${k.age ? `<span class="badge">${k.age}</span>` : ''}<span class="badge">약 ${k.km}km</span>${inbadge}</div>
     ${(k.fee || k.hours) ? `<dl class="facts">
       ${k.fee ? `<div><dt>입장</dt><dd>${k.fee}</dd></div>` : ''}
       ${k.hours ? `<div><dt>운영</dt><dd>${k.hours}</dd></div>` : ''}
